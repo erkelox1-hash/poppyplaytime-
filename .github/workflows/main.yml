@@ -17,7 +17,7 @@ jobs:
       - name: Unzip project
         run: |
           mkdir -p project
-          unzip -o *.zip -d project
+          for z in *.zip; do unzip -o "$z" -d project; done
       - name: Build mod
         working-directory: project
         run: gradle build --no-daemon
